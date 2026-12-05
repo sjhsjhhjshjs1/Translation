@@ -1,0 +1,33 @@
+[project]
+name = "local-translation-tool"
+version = "1.0.0"
+description = "本地化翻译工具：FastAPI + Ollama + Vue3 + Electron 客户端（规则词典 / 可选向量库 / 划词翻译）"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "jieba>=0.42.1",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.32",
+    # 向量库相关依赖（chromadb / sentence-transformers / torch）默认不安装：
+    # kb.enabled=false（默认）时完全不参与运行时；启用向量库时执行
+    # uv pip install chromadb sentence-transformers 并放置嵌入模型后再构建知识库。
+    "chromadb>=1.5.9",
+    "torch>=2.0",
+    "sentence-transformers>=6.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pyinstaller>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

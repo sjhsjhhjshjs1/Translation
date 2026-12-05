@@ -1,0 +1,60 @@
+# ============================================================
+# 翻译工具统一配置文件 —— 所有路径、模型名、阈值、top-k 均在此调整
+# 相对路径均相对于项目根目录（config.yaml 所在目录）
+# ============================================================
+
+app:
+  host: "127.0.0.1"
+  port: 8000
+  log_level: "INFO"
+
+paths:
+  bge_model: "backend/models/bge-small-zh"   # bge-small-zh 本地模型目录
+  chroma_zh2en: "chroma_zh2en"              # 中文词条 -> 英文释义（CEDICT）
+  chroma_en2zh: "chroma_en2zh"              # 英文词条 -> 中文释义（ECDICT）
+  cedict: "backend/data/cedict_ts.u8"       # 中译英词典
+  ecdict: "backend/data/ecdict.csv"         # 英译中词典
+
+ollama:
+  base_url: "http://localhost:11434"
+  para_model: "demonbyron/HY-MT1.5-1.8B:latest"  # 段落翻译模型（兼字词兜底查询模型）
+  timeout: 180
+  retries: 2            # 失败重试次数（不含首次）
+  retry_backoff: 1.0    # 重试间隔秒数（逐次翻倍）
+  temperature: 0.1
+  top_p: 0.2
+  max_tokens: 2048      # 段落翻译 max_tokens
+  term_max_tokens: 512  # 字词兜底查询 max_tokens
+  para_workers: 1       # 段落并发翻译线程数（本地小模型建议 1）
+
+chunking:
+  trigger: 810          # 总字数 <= trigger 不分块
+  max: 800              # 单块上限
+  min: 100              # 最小块（过小与相邻合并）
+  unit: 500             # 句号切分粒度基准：n = 块字数 // unit
+  target: 650           # Markdown 块边界装箱目标（累计超过即断开）
+  hard_max: 3200        # Markdown 代码块硬切阈值（超过才按行切片）
+  code_translate: "none"  # Markdown 代码块：none=不翻译原样保留
+
+files:
+  max_upload_mb: 20     # 文件翻译上传大小上限
+  output_dir: "outputs" # 上传模式译文保存目录（相对项目根目录）
+
+retrieve:
+  top_k: 3              # 向量检索条数
+  batch_size: 64        # 知识库构建向量化批大小
+
+kb:
+  enabled: false        # 向量库挂载开关（默认关闭）：关闭时字词查询仅用规则词典
+  merge_lines: 1        # 知识库构建：连续 N 行合并为一个 chunk（1 = 每行一个）
+
+embedding:
+  device: "cuda"        # cuda / cpu
+
+word:
+  term_mode: "exact"    # 字词查询默认模式：exact=仅精确匹配（无则无）/ exact_vector=精确+向量兜底
+
+hotkey:
+  toggle: "ctrl+shift+/"   # 全局开关热键
+  poll_interval: 0.5       # 剪贴板轮询间隔（秒）
+  default_domain: ""       # 剪贴板翻译默认领域（空则取前端最后一次填写的领域）

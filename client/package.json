@@ -1,0 +1,44 @@
+{
+  "name": "translator-client",
+  "version": "2.0.0",
+  "description": "本地化翻译工具 Electron 客户端（Alt+D 划词翻译）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "selection-hook": "^2.1.2"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.localtranslator.app",
+    "productName": "译 · 翻译工具",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "popup/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend-dist/translator-backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": ["nsis"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "译 · 翻译工具"
+    }
+  }
+}

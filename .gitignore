@@ -1,0 +1,103 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+__pypackages__/
+.tox/
+.nox/
+
+# 虚拟环境（uv / venv）
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# 测试与缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ============================================================
+# Node / 前端
+# ============================================================
+node_modules/
+frontend/dist/
+frontend/node_modules/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+frontend/.vite/
+frontend/.cache/
+
+# ============================================================
+# Electron / 客户端构建缓存
+# ============================================================
+client/out/
+client/build/
+client/.vite/
+client/.cache/
+.electron-builder-cache/
+
+# ============================================================
+# 项目数据（体积大 / 可重建，不入库）
+# ============================================================
+# 向量知识库（可用 backend/scripts/build_kb.py 重建）
+chroma_zh2en/
+chroma_en2zh/
+
+# 本地模型权重（按需下载放置）
+# 覆盖 backend/models/bge-small-zh/ 等模型文件
+backend/models/
+
+# 词典数据文件（体积大，自行放置到 backend/data/）
+backend/data/*.u8
+backend/data/*.csv
+
+# 词典索引缓存（SQLite，由词典文件自动重建；可重复生成，不入库）
+backend/data/cache/
+*.sqlite-journal
+*.db-journal
+
+# 文件翻译输出目录
+outputs/
+
+# 打包产物（PyInstaller / Electron）
+# backend-dist/ 已覆盖 backend-dist/translator-backend/_internal/** 等
+# build/ 已覆盖 build/pyinstaller/**
+backend-dist/
+client/release/
+client/dist/
+
+# 临时文件
+*.tmp
+*.temp
+temp/
+tmp/
+*.log
+*.bak
+*.orig
+
+# ============================================================
+# 系统 / 编辑器
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

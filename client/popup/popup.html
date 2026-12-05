@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>划词翻译</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    :root {
+      /* 与主界面统一的柔和雾蓝 */
+      --primary: #6e7d95; --primary-dark: #63738b; --text: #4a4f58;
+      --muted: #8b9098; --border: #e4e2dc;
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #f6f5f2 0%, #efeeeb 100%);
+      color: var(--text); overflow: hidden;
+      border: 1px solid var(--border); border-radius: 14px; height: 100vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 16px 48px rgba(70, 70, 75, .18);
+    }
+    .titlebar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; cursor: default; user-select: none;
+      background:
+        radial-gradient(120% 160% at 0% 0%, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, #e6eaf1 0%, #dbe2ea 100%);
+      color: #4d576a; border-bottom: 1px solid rgba(110, 125, 149, .12);
+      border-radius: 13px 13px 0 0; -webkit-app-region: drag;
+    }
+    .titlebar .t { font-size: 13px; font-weight: 600; letter-spacing: .5px; }
+    .titlebar .close {
+      -webkit-app-region: no-drag; border: none; background: rgba(110, 125, 149, .12);
+      color: #667085; width: 24px; height: 24px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; line-height: 1;
+      transition: background .15s ease, color .15s ease;
+    }
+    .titlebar .close:hover { background: rgba(181, 115, 106, .16); color: #a26057; }
+    .src {
+      margin: 10px 12px 0; padding: 8px 12px; background: rgba(255, 255, 255, .65);
+      border: 1px solid var(--border); border-radius: 9px;
+      font-size: 12.5px; color: var(--muted); max-height: 88px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .result {
+      flex: 1; margin: 10px 12px; padding: 12px 14px; overflow-y: auto;
+      font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+    }
+    .result.loading { color: #a8abb2; display: flex; align-items: center; gap: 8px; }
+    .result.error { color: #b5736a; font-size: 13px; }
+    .spinner {
+      width: 14px; height: 14px; border: 2px solid rgba(110, 125, 149, .18);
+      border-top-color: var(--primary); border-radius: 50%;
+      animation: spin .7s linear infinite; flex: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px 12px; border-top: 1px solid var(--border);
+    }
+    .foot .hint { font-size: 11.5px; color: #a8abb2; }
+    .foot button {
+      border: none; cursor: pointer; font-size: 12.5px; border-radius: 999px; padding: 6px 14px;
+      background: linear-gradient(180deg, #8b99b0 0%, #6e7d95 55%, #63738b 100%);
+      color: #f7f9fb;
+      box-shadow: 0 1px 4px rgba(110, 125, 149, .25), inset 0 1px 0 rgba(255, 255, 255, .18);
+      transition: all .15s ease;
+    }
+    .foot button:hover:not(:disabled) {
+      box-shadow: 0 2px 8px rgba(110, 125, 149, .32), inset 0 1px 0 rgba(255, 255, 255, .16);
+    }
+    .foot button:disabled { opacity: .5; cursor: default; box-shadow: none; }
+    .foot button.ghost {
+      background: rgba(255, 255, 255, .75); color: #5f6d84; margin-right: 8px;
+      border: 1px solid var(--border); box-shadow: none;
+    }
+    .foot button.ghost:hover:not(:disabled) { border-color: #cfd3da; background: #fff; box-shadow: none; }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <span class="t">译 · 划词翻译</span>
+    <button class="close" id="btnClose" title="关闭">✕</button>
+  </div>
+  <div class="src" id="src" style="display:none"></div>
+  <div class="result" id="result"><span style="color:#a0a6b8">选中文字后按 Alt+D 翻译</span></div>
+  <div class="foot">
+    <span class="hint">Alt+D 划词 · 译文已自动复制</span>
+    <span>
+      <button class="ghost" id="btnCopy" disabled>复制</button>
+      <button id="btnAgain" disabled>再查词典</button>
+    </span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
