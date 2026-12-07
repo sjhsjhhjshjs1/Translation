@@ -131,7 +131,7 @@ onUnmounted(() => {
         <span class="tab-icon">中</span>中英互译
       </button>
       <button :class="{ active: tab === 'dict' }" @click="tab = 'dict'">
-        <span class="tab-icon">📖</span>字词词典
+        <span class="tab-icon">📖</span>字词搜索
       </button>
       <button :class="{ active: tab === 'any' }" @click="tab = 'any'">
         <span class="tab-icon">🌐</span>其他语种互译
