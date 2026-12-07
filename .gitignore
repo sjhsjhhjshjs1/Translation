@@ -15,6 +15,7 @@ __pypackages__/
 
 # 虚拟环境（uv / venv）
 .venv/
+.vite/
 venv/
 env/
 .env
