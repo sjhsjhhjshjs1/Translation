@@ -108,7 +108,8 @@ onUnmounted(() => {
       </div>
       <div class="header-side">
         <div class="status-pill" :class="health?.ready ? 'ok' : 'bad'">
-          <span class="dot"></span>{{ statusMsg }}
+          <span class="dot"></span>
+          <span class="pill-text">{{ statusMsg }}</span>
         </div>
         <button
           class="kb-toggle"
@@ -120,7 +121,9 @@ onUnmounted(() => {
           @click="switchKb(!kbStatus.enabled)"
         >
           <span class="kb-dot"></span>
+          <span class="pill-text">
           {{ kbBusy ? '切换中…' : kbStatus.enabled ? '向量库：已挂载' : '向量库：已关闭' }}
+          </span>
         </button>
         <div v-if="kbMsg" class="kb-msg">{{ kbMsg }}</div>
       </div>
@@ -131,7 +134,7 @@ onUnmounted(() => {
         <span class="tab-icon">中</span>中英互译
       </button>
       <button :class="{ active: tab === 'dict' }" @click="tab = 'dict'">
-        <span class="tab-icon">📖</span>字词搜索
+        <span class="tab-icon">📖</span>字词词典
       </button>
       <button :class="{ active: tab === 'any' }" @click="tab = 'any'">
         <span class="tab-icon">🌐</span>其他语种互译
@@ -189,7 +192,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <footer>模型：HY-MT1.5-1.8B（段落） · 词典：ECDICT / CC-CEDICT 规则解析</footer>
+    <footer>模型：HY-MT1.5-1.8B · 词典：ECDICT / CC-CEDICT</footer>
   </div>
 </template>
 
@@ -460,4 +463,39 @@ footer { text-align: center; color: #a5a9b0; font-size: 12px; margin-top: 30px; 
 
 .fade-enter-active, .fade-leave-active { transition: opacity .18s ease, transform .18s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(4px); }
+
+.header-side .pill-text {
+  flex: 1 1 auto;
+  min-width: 0;            /* 关键：允许被压缩，省略号才会出现 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 圆点不参与收缩 */
+.header-side .status-pill .dot,
+.header-side .kb-toggle .kb-dot {
+  flex: 0 0 auto;
+}
+
+/* 关键：给两个胶囊固定宽度，约 9 个汉字文本区 */
+.header-side .status-pill,
+.header-side .kb-toggle {
+  width: 12em;
+  min-width: 12em;
+  max-width: 12em;   /* 覆盖 .status-pill 原有的 max-width: 340px */
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: inline-flex;   /* 统一为 inline-flex，避免 .status-pill 的 flex 行为差异 */
+  align-items: center;
+  gap: .5em;
+  overflow: hidden;
+}
+
+.header-side .kb-msg {
+  max-width: 12em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 </style>
