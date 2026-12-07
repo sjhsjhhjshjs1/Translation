@@ -189,7 +189,7 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <footer>模型：HY-MT1.5-1.8B（段落） · gemma3:1b（字词兜底） · 词典：ECDICT / CC-CEDICT 规则解析</footer>
+    <footer>模型：HY-MT1.5-1.8B（段落） · 词典：ECDICT / CC-CEDICT 规则解析</footer>
   </div>
 </template>
 
