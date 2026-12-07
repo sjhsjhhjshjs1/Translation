@@ -1,4 +1,4 @@
-# 本地化翻译工具
+# 本地翻译工具
 
 **桌面客户端方案**：Electron 客户端 + PyInstaller 打包的 FastAPI 后端。内置**规则词典解析**（ECDICT / CC-CEDICT，不经过 LLM 改写）、**可选挂载的向量库**（默认关闭）、**Markdown / DOCX 文档翻译**与 **Alt+D 划词翻译**（selection-hook）。
 
