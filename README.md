@@ -1,6 +1,9 @@
 # 本地翻译工具
 
 **桌面客户端方案**：Electron 客户端 + PyInstaller 打包的 FastAPI 后端。内置**规则词典解析**（ECDICT / CC-CEDICT，不经过 LLM 改写）、**可选挂载的向量库**（默认关闭）、**Markdown / DOCX 文档翻译**与 **Alt+D 划词翻译**（selection-hook）。
+<img width="1300" height="967" alt="image" src="https://github.com/user-attachments/assets/cc2dc84f-573f-44b3-b755-422dab695e0f" />
+<img width="1428" height="563" alt="image" src="https://github.com/user-attachments/assets/506213bc-bfcf-4fbd-ade1-2b7b629b46cd" />
+
 
 ## 功能总览
 
