@@ -109,7 +109,7 @@ async function copyOutput() {
 
     <div class="field">
       <label>翻译内容</label>
-      <textarea v-model="input" placeholder="输入或粘贴待翻译文本，查询单词时会同时展示词典检索结果…"></textarea>
+      <textarea v-model="input" placeholder="输入或粘贴待翻译文本，查询单词时会同时展示词典检索结果…（注：长文本翻译或文件翻译推荐手动切换翻译方向）"></textarea>
       <div class="hint" :class="nearLimit ? 'warn' : 'ok'">
         <b>{{ units }}</b> 字/词
         <template v-if="units > TRIGGER">（超过 {{ TRIGGER }}，将自动分块翻译）</template>
@@ -147,10 +147,18 @@ async function copyOutput() {
     <div class="field">
       <label>{{ isWordMode ? '词典查询结果（规则解析）' : '模型输出' }}</label>
       <div class="output">
+        <button
+          v-if="output"
+          class="copy-fab"
+          :class="{ copied }"
+          type="button"
+          @click="copyOutput"
+        >
+          {{ copied ? '已复制 ✓' : '复制' }}
+        </button>
         <pre v-if="output">{{ output }}</pre>
         <pre v-else class="placeholder">（译文将显示在这里，保留换行排版）</pre>
       </div>
     </div>
-    <button class="ghost" :disabled="!output" @click="copyOutput">{{ copied ? '已复制 ✓' : '复制译文' }}</button>
   </div>
 </template>

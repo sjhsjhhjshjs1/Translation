@@ -115,12 +115,20 @@ async function copyOutput() {
     <FileResultModal v-if="fileResults" :results="fileResults" @close="fileResults = null" />
 
     <div class="field">
-      <label>模型输出</label>
+      <label>{{ isWordMode ? '词典查询结果（规则解析）' : '模型输出' }}</label>
       <div class="output">
+        <button
+          v-if="output"
+          class="copy-fab"
+          :class="{ copied }"
+          type="button"
+          @click="copyOutput"
+        >
+          {{ copied ? '已复制 ✓' : '复制' }}
+        </button>
         <pre v-if="output">{{ output }}</pre>
         <pre v-else class="placeholder">（译文将显示在这里，保留换行排版）</pre>
       </div>
     </div>
-    <button class="ghost" :disabled="!output" @click="copyOutput">{{ copied ? '已复制 ✓' : '复制译文' }}</button>
   </div>
 </template>

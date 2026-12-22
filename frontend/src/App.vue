@@ -400,6 +400,7 @@ button.ghost.small { padding: 5px 12px; font-size: 12.5px; }
   background: linear-gradient(180deg, #f3f4f6 0%, #f6f6f4 100%);
   border: 1px solid var(--border); border-radius: 10px;
   padding: 12px 14px; min-height: 130px;
+  position: relative; /* 让复制按钮相对它定位 */
 }
 .output pre {
   margin: 0; white-space: pre-wrap; word-break: break-word;
@@ -497,5 +498,46 @@ footer { text-align: center; color: #a5a9b0; font-size: 12px; margin-top: 30px; 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* 右上角悬浮小按钮 */
+.copy-fab {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+
+  padding: 4px 9px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-family: inherit;
+  color: var(--muted, #6b7280);
+
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 7px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .18s ease, background .18s ease, color .18s ease,
+              border-color .18s ease, transform .12s ease;
+}
+.copy-fab:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, .95);
+  border-color: rgba(0, 0, 0, .14);
+  color: var(--text, #1f2937);
+}
+.copy-fab:active { transform: scale(.96); }
+.copy-fab:disabled { opacity: .3; cursor: not-allowed; }
+
+/* 复制成功态：淡绿提示 */
+.copy-fab.copied {
+  opacity: 1;
+  color: #1a7f37;
+  border-color: rgba(26, 127, 55, .3);
+  background: rgba(26, 127, 55, .08);
 }
 </style>
