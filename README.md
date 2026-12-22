@@ -1,6 +1,12 @@
 # 本地翻译工具
 
 **桌面客户端方案**：Electron 客户端 + PyInstaller 打包的 FastAPI 后端。内置**规则词典解析**（ECDICT / CC-CEDICT，不经过 LLM 改写）、**可选挂载的向量库**（默认关闭）、**Markdown / DOCX 文档翻译**与 **Alt+D 划词翻译**（selection-hook）。
+<img width="1168" height="985" alt="image" src="https://github.com/user-attachments/assets/71870041-dbcc-45d5-b892-baf6c5cc0f53" />
+<img width="1428" height="563" alt="image" src="https://github.com/user-attachments/assets/506213bc-bfcf-4fbd-ade1-2b7b629b46cd" />
+
+## 模型许可证
+⚠️ 本项目可选拉取的 HY-MT1.5-1.8B 模型由第三方上传至 Ollama Hub，
+原始模型采用 Tencent HY Community License，该许可证不适用于欧盟、英国和韩国地区。请自行确认使用合规性。
 
 ## 功能总览
 
